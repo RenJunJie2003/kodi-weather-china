@@ -1,6 +1,58 @@
 # 中国天气 · Kodi 插件（plugin.weather.china）
 
-一个**完整可运行**的 Kodi 中文气象插件：实时天气、7 天预报、中文城市搜索与切换、中国气象预警（含预警类型与蓝/黄/橙/红等级）。数据取自**中央气象台 nmc.cn** 与**中国天气网 weather.com.cn** 的公开接口，无需注册、无需 API Key。
+## 中文版
+
+**项目简介**
+
+「中国天气 China Weather」是一款面向 Kodi 19（Matrix）及以上版本的中文气象插件，基于中央气象台（nmc.cn）与中国天气网（weather.com.cn）的公开接口开发。插件提供实时天气实况、3 / 5 / 7 天预报、中文城市搜索与切换、国家级气象预警、生活指数以及 Kodi 皮肤天气部件集成，无需注册账号，也无需 API Key。
+
+插件既可作为独立插件菜单使用，也可在 Kodi「设置 → 服务 → 天气」中选为系统天气服务。运行时仅依赖 Python 3 标准库与 Kodi 内置模块，并内置双数据源自动降级、文件缓存、离线过期缓存兜底、请求重试与超时处理；界面采用 UTF-8 全链路处理，并通过 `strings.po` 维护中英双语本地化。仓库同时提供离线自测、真实接口端到端测试、开发文档与一键打包脚本。
+
+**主要功能**
+
+- 实时天气：温度、体感温度、天气现象、湿度、气压、降水、风向风力风速、能见度、AQI、PM2.5、日出日落与更新时间
+- 多日预报：3 / 5 / 7 天预报，包含高低温、白天与夜间天气现象、风向风力及降水量
+- 中文城市检索：内置 2529 个中央气象台站点与 3230 个中国天气网城市码，支持中文子串、后缀归一化、热门城市与拼音首字母检索
+- 气象预警：本地与全国预警列表，解析预警类型及蓝、黄、橙、红等级，支持等级着色、排序、去重、过滤与预警全文查看
+- 生活指数：接入中国天气网 30 项日常参考指数
+- 皮肤集成：后台服务将标准天气属性写入 Kodi 天气窗口，供支持天气部件的皮肤直接展示
+- 健壮性：双数据源自动降级、缓存兜底、网络异常重试与全链路异常处理
+- 本地化：全中文界面、UTF-8 编码、中英双语 `strings.po` 字符串资源
+
+**技术与交付**
+
+- 运行时零第三方 Python 依赖，仅使用 Python 3 标准库与 Kodi 内置模块
+- 同时注册天气服务、交互插件菜单与后台服务扩展点，共用统一入口区分调用来源
+- 仓库包含数据源说明、处理规则、目录结构、国际化、安装调试与路线文档
+- 提供离线 fixture 测试、真实接口端到端测试与可安装 zip 打包脚本
+- 采用 GPL-3.0 许可；已按 Kodi 官方仓库提交流程提交审核，目标分支为 matrix
+
+## English Version
+
+**Project Overview**
+
+*China Weather* is a Chinese weather add-on for Kodi 19 (Matrix) and later, powered by the public endpoints of China’s National Meteorological Center (nmc.cn) and China Weather Network (weather.com.cn). It provides live conditions, 3 / 5 / 7-day forecasts, Chinese city search and switching, official severe-weather alerts, daily life indices, and integration with Kodi weather widgets. No account registration or API key is required.
+
+The add-on can be opened as a standalone plugin menu, or selected as the system weather provider under Kodi **Settings → Services → Weather**. At runtime it relies only on the Python 3 standard library and Kodi built-in modules. It includes automatic fallback between two data sources, file caching, stale-cache fallback when offline, request retries and timeouts. The UI uses UTF-8 throughout and maintains bilingual Chinese–English strings through `strings.po`. The repository also includes offline tests, live end-to-end endpoint tests, documentation, and a one-command packaging script.
+
+**Features**
+
+- Live conditions: temperature, feels-like temperature, weather condition, humidity, pressure, precipitation, wind direction / strength / speed, visibility, AQI, PM2.5, sunrise/sunset and update time
+- Multi-day forecast: 3 / 5 / 7-day forecasts with high/low temperatures, daytime and nighttime conditions, wind and precipitation
+- Chinese city search: built-in index of 2,529 National Meteorological Center stations and 3,230 China Weather Network city codes, supporting Chinese substring matching, suffix normalization, popular cities and pinyin initials
+- Weather alerts: local and nationwide alert lists with alert type and Blue / Yellow / Orange / Red severity; severity coloring, sorting, deduplication, filtering and full alert text
+- Life indices: 30 daily reference indices from China Weather Network
+- Skin integration: the background service writes standard weather properties to the Kodi weather window for skins with weather widgets
+- Robustness: automatic dual-source fallback, cache fallback, network retries and end-to-end exception handling
+- Localization: Chinese-first UI, UTF-8 encoding, and bilingual Chinese–English `strings.po` resources
+
+**Implementation & Delivery**
+
+- No third-party Python runtime dependencies; only the Python 3 standard library and Kodi built-in modules are used
+- Registers weather service, interactive plugin menu and background service extension points through a shared entry that distinguishes call sources
+- Documentation covers data sources, processing rules, repository structure, internationalization, installation/debugging and roadmap
+- Includes offline fixture tests, live endpoint end-to-end tests and a script to build the installable zip package
+- Licensed under GPL-3.0; submitted through the official Kodi repository process against the `matrix` branch
 
 > 已实测接口（2026-11-16）、内置全国 **2529 个气象站点 + 3230 个 9 位城市码**、55 项离线自测 + 真实接口端到端测试通过。
 
