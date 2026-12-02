@@ -25,7 +25,7 @@
 - 同时注册天气服务、交互插件菜单与后台服务扩展点，共用统一入口区分调用来源
 - 仓库包含数据源说明、处理规则、目录结构、国际化、安装调试与路线文档
 - 提供离线 fixture 测试、真实接口端到端测试与可安装 zip 打包脚本
-- 采用 GPL-3.0 许可；已按 Kodi 官方仓库提交流程提交审核，目标分支为 matrix
+- 采用 GPL-3.0-only 许可；已按 Kodi 官方仓库提交流程提交审核，目标分支为 matrix
 
 ## English Version
 
@@ -52,7 +52,7 @@ The add-on can be opened as a standalone plugin menu, or selected as the system 
 - Registers weather service, interactive plugin menu and background service extension points through a shared entry that distinguishes call sources
 - Documentation covers data sources, processing rules, repository structure, internationalization, installation/debugging and roadmap
 - Includes offline fixture tests, live endpoint end-to-end tests and a script to build the installable zip package
-- Licensed under GPL-3.0; submitted through the official Kodi repository process against the `matrix` branch
+- Licensed under GPL-3.0-only; submitted through the official Kodi repository process against the `matrix` branch
 
 > 已实测接口（2026-11-16）、内置全国 **2529 个气象站点 + 3230 个 9 位城市码**、55 项离线自测 + 真实接口端到端测试通过。
 
@@ -66,7 +66,7 @@ The add-on can be opened as a standalone plugin menu, or selected as the system 
 - **目标分支**：`matrix`（Kodi 19+；按官方规则一次提交即覆盖 Nexus / Omega / Piers）
 - **独立源码仓库**：https://github.com/RenJunJie2003/kodi-weather-china
 - **提交分支**：`RenJunJie2003/repo-plugins:plugin.weather.china`，单 commit 待同步，message `[plugin.weather.china] v1.0.2`
-- **合规**：`kodi-addon-checker` 0.0.36（`--branch matrix --PR`）0 ERROR；许可证 GPL-3.0；提交目录仅含 52 个运行时文件
+- **合规**：`kodi-addon-checker` 0.0.36（`--branch matrix --PR`）0 ERROR；许可证 GPL-3.0-only；提交目录仅含 52 个运行时文件
 - 注：PR #4898 已与本地 1.0.1 完全同步（52 文件 / +4802 −0 / mergeable），独立源码仓库也已同步。
 
 > `xbmc/repo-plugins` 的 `master` 分支不接受提交（官方 README 明确写着 `use branches instead`）。PR 需 Team Kodi 人工审核，审核员可能要求补一个 Kodi 论坛讨论帖。官方仓库只放运行时文件，完整文档、测试与打包工具都在独立源码仓库。
@@ -78,7 +78,7 @@ The add-on can be opened as a standalone plugin menu, or selected as the system 
 | 单 commit、message `[addonid] vX.Y.Z` | ✅ `[plugin.weather.china] v1.0.1` |
 | 目标为版本分支（非 master） | ✅ `matrix`，覆盖 Nexus / Omega / Piers |
 | 至少 `en_GB` 元数据、UI 字符串全本地化 | ✅ 129 条中英 `strings.po` |
-| copyleft 许可 + `LICENSE.txt` | ✅ GPL-3.0 全文 |
+| copyleft 许可 + `LICENSE.txt` | ✅ GPL-3.0-only 全文 |
 | `icon.png` 256×256 不透明、`fanart.jpg` 1280×720 | ✅ |
 | 路径全小写、UNIX EOL、无 BOM、无预编译文件 | ✅ |
 | 入口点精简（`default.py` / `service.py`） | ✅ 逻辑全在 `resources/lib` |
@@ -184,4 +184,4 @@ python tools/make_release.py      # 生成 dist/*.zip 安装包
 
 气象数据来自公开接口，仅供个人参考；防灾决策请以中央气象台及当地气象部门正式发布为准。本项目为非官方第三方插件，与中央气象台、中国天气网无附属关系。接口可能随对方站点改版而调整，插件已内置双源降级与离线缓存以缓解影响。
 
-许可：GPL-3.0（见 `LICENSE.txt`；Kodi 官方仓库要求 copyleft 许可）。
+许可：GPL-3.0-only（见 `LICENSE.txt`；Kodi 官方仓库要求 copyleft 许可）。

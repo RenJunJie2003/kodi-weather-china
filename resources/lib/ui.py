@@ -56,7 +56,8 @@ def _params():
 
 # ---------------------------------------------------------------- 基础控件
 def _add(label, label2="", icon="", url=None, folder=True, category=None):
-    item = xbmcgui.ListItem(label=str(label), label2=str(label2 or ""))
+    item = xbmcgui.ListItem(label=str(label), label2=str(label2 or ""),
+                            offscreen=True)
     art = {"fanart": FANART_PATH}
     if icon:
         art["icon"] = icon
@@ -286,11 +287,39 @@ def _alert_detail_text(alert):
 
 # ---------------------------------------------------------------- 页面：城市
 def _render_city_picker(params, result):
+    # 放在首位：PC 端 Kodi 虚拟键盘打不出中文时，用方向键逐级选择即可
+    _add(_color(config.L(32192), "FF4FC3F7"), config.L(32193),
+         ICON_PATH, _url("city_provinces"), folder=True)
     _add(_color(config.L(32104), "FF4FC3F7"), config.L(32111),
          ICON_PATH, _url("city_input"), folder=True)
     _add(config.L(32160), "", ICON_PATH, _url("city_popular"), folder=True)
     _add(config.L(32159), (result.get("location") or {}).get("name", ""),
          ICON_PATH, _url("root"), folder=True)
+
+
+def _render_city_provinces():
+    """列出全部省份，纯方向键选择，零输入。"""
+    provinces = CityDB(debug=config.debug).provinces()
+    for prov in provinces:
+        _add(prov, "", ICON_PATH,
+             _url("city_by_province", prov=prov), folder=True)
+    _add(config.L(32159), "", ICON_PATH, _url("city_picker"), folder=True)
+
+
+def _render_city_by_province(province):
+    """列出指定省份下全部站点，点击即选中该城市。"""
+    cities = CityDB(debug=config.debug).cities_in_province(province)
+    for hit in cities:
+        _add(hit["display"],
+             "%s / %s" % (hit["nmc_code"], hit["wcn_code"] or config.L(32138)),
+             ICON_PATH,
+             _url("city_select", name=hit["name"], code=hit["nmc_code"],
+                  wcode=hit["wcn_code"]), folder=True)
+    if not cities:
+        _add(config.L(32113), province, icons.icon_path("unknown"),
+             _url("city_provinces"), folder=True)
+    _add(config.L(32159), province, ICON_PATH,
+         _url("city_provinces"), folder=True)
 
 
 def _render_city_results(query, result):
@@ -372,6 +401,16 @@ def run():
         _notify(config.L(32114, name))
         _render_root(params, result)
         _finish(config.L(32103))
+        return
+
+    if action == "city_provinces":
+        _render_city_provinces()
+        _finish(config.L(32192))
+        return
+
+    if action == "city_by_province":
+        _render_city_by_province(params.get("prov", ""))
+        _finish(params.get("prov", config.L(32192)))
         return
 
     if action == "city_input":

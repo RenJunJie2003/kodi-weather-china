@@ -15,13 +15,27 @@ from __future__ import unicode_literals
 import hashlib
 import json
 import os
+import threading
 import time
 import urllib.request
+
+try:
+    import xbmc
+except ImportError:  # 离线自测 / 非 Kodi 环境
+    xbmc = None
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
 
 STALE_MAX_AGE = 24 * 3600
+
+
+def _wait_for_abort(seconds):
+    """等待退避时间；Kodi 请求退出时立即返回 True。"""
+    if xbmc is not None:
+        return xbmc.Monitor().waitForAbort(seconds)
+    threading.Event().wait(seconds)
+    return False
 
 
 class FetchResult(object):
@@ -128,8 +142,9 @@ class Fetcher(object):
             except Exception as exc:  # noqa: BLE001
                 last_error = exc
                 self._debug("HTTP fail %s -> %s" % (url, exc))
-                if attempt < self.retries:
-                    time.sleep(0.5 * (attempt + 1))
+                if attempt < self.retries and _wait_for_abort(
+                        0.5 * (attempt + 1)):
+                    break
 
         # 降级：返回过期缓存（最多 24 小时）
         if cached_text is not None and 0 < age <= STALE_MAX_AGE:

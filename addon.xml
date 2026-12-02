@@ -24,7 +24,7 @@
 
   <extension point="xbmc.addon.metadata">
     <platform>all</platform>
-    <license>GPL-3.0</license>
+    <license>GPL-3.0-only</license>
     <source>https://github.com/RenJunJie2003/kodi-weather-china</source>
     <website>http://www.nmc.cn/</website>
     <forum>https://github.com/RenJunJie2003/kodi-weather-china/issues</forum>

@@ -3,8 +3,8 @@
 lib/config.py — 插件配置、常量路径、本地化与日志。
 
 设计要点：
-* Kodi 专有 API（xbmc / xbmcaddon / xbmcvfs）**只在本模块导入**，
-  lib 下其余模块均为纯 Python，可在 PC 上离线自测（见 tools/selftest.py）。
+* Kodi 专有 API 集中在 config / net 中处理，其余模块为纯 Python，
+  可在 PC 上离线自测（见 tools/selftest.py）。
 * 所有界面文本必须经 L() 取词，禁止在 UI 代码里硬编码中文。
 * 所有设置读取都带默认值兜底，settings.xml 缺项/损坏不会导致崩溃。
 """
@@ -73,6 +73,9 @@ _FALLBACK = {
     32107: "Settings", 32108: "No data", 32109: "Failed to fetch data",
     32110: "Refresh", 32137: "Unknown", 32139: "No active alerts",
     32163: "OK", 32165: "Error", 32166: "Information",
+    32192: "Browse by province",
+    32193: "No typing needed - just pick a province and city",
+    32194: "Select a city",
 }
 
 
