@@ -16,12 +16,12 @@
 
 ### 方式 A：从 zip 安装（推荐）
 
-1. 取得 `dist/plugin.weather.china-1.0.2.zip`（仓库 Release 里直接下载；或本地执行 `python tools/make_release.py` 生成）。
+1. 取得 `dist/weather.china-1.0.2.zip`（仓库 Release 里直接下载；或本地执行 `python tools/make_release.py` 生成）。
 2. Kodi → ⚙ 设置 → **插件** → 打开「未知来源」（首次需要）→ **从 zip 文件安装** → 选择 zip。
 3. 提示「插件安装成功」后即可在 **插件 → 程序 / 我的插件 → 中国天气 China Weather** 找到。
 4. 若想常驻主菜单：在插件上长按/右键 → **添加到收藏**，或在皮肤设置里把它加入主菜单项。
 
-> zip 内顶层目录必须是 `plugin.weather.china/`，`addon.xml` 在该目录根部。`make_release.py` 已保证这一点；手工打包时请勿把 `addon.xml` 直接放在 zip 根。
+> zip 内顶层目录必须是 `weather.china/`，`addon.xml` 在该目录根部。`make_release.py` 已保证这一点；手工打包时请勿把 `addon.xml` 直接放在 zip 根。
 
 ### 方式 B：手工拷贝（开发调试用）
 
@@ -29,11 +29,11 @@
 
 | 平台 | addons 路径 |
 |---|---|
-| Windows | `%APPDATA%\Kodi\addons\plugin.weather.china\` |
-| Linux | `~/.kodi/addons/plugin.weather.china/` |
-| macOS | `~/Library/Application Support/Kodi/addons/plugin.weather.china/` |
-| Android | `Android/data/org.xbmc.kodi/files/.kodi/addons/plugin.weather.china/` |
-| LibreELEC / CoreELEC | `/storage/.kodi/addons/plugin.weather.china/` |
+| Windows | `%APPDATA%\Kodi\addons\weather.china\` |
+| Linux | `~/.kodi/addons/weather.china/` |
+| macOS | `~/Library/Application Support/Kodi/addons/weather.china/` |
+| Android | `Android/data/org.xbmc.kodi/files/.kodi/addons/weather.china/` |
+| LibreELEC / CoreELEC | `/storage/.kodi/addons/weather.china/` |
 
 复制后重启 Kodi（或 设置 → 插件 → 检查更新）让 Kodi 重新扫描插件清单。
 
@@ -79,7 +79,7 @@ python tools/make_release.py        # 生成 dist/*.zip（缺图标时会自动�
 
 ### 4.1 打开插件日志
 
-插件设置 → 高级 → **调试日志 = 开**。日志以 `[plugin.weather.china]` 为前缀，会输出：
+插件设置 → 高级 → **调试日志 = 开**。日志以 `[weather.china]` 为前缀，会输出：
 - 每次菜单 action 与参数；
 - HTTP 请求 URL、缓存命中（age）、重试与失败原因；
 - 城市索引数量、皮肤属性发布结果。
@@ -136,8 +136,8 @@ python tools/selftest.py --online   # 追加真实接口端到端，60 项
 |---|---|---|---|
 | 1 | 安装报「依赖项不满足 / The dependency could not be satisfied」 | Kodi 18 或更早（Python 2），或 `xbmc.python 3.0.0` 不满足 | 升级到 Kodi 19+ |
 | 2 | 插件列表里找不到 | 插件菜单入口是 `pluginsource`，出现在「插件 → 程序」分类；天气服务入口则在「设置 → 服务 → 天气」 | 用 Kodi 全局搜索「中国天气」，或添加到收藏/主菜单；见第 19 条 |
-| 3 | 打开插件空白、报 Python 错误 | `resources/lib` 未完整复制、或被 zip 工具破坏了目录结构 | 重新用 `make_release.py` 打包；确认 zip 内 `plugin.weather.china/resources/lib/*.py` 齐全；看 `kodi.log` 的 Traceback |
-| 4 | 设置页打不开 / 设置项空白 | Kodi 版本过旧，不识别现代 `settings.xml` | 升级 Kodi 19+；或检查 `settings.xml` 的 `section id` 是否等于 `plugin.weather.china` |
+| 3 | 打开插件空白、报 Python 错误 | `resources/lib` 未完整复制、或被 zip 工具破坏了目录结构 | 重新用 `make_release.py` 打包；确认 zip 内 `weather.china/resources/lib/*.py` 齐全；看 `kodi.log` 的 Traceback |
+| 4 | 设置页打不开 / 设置项空白 | Kodi 版本过旧，不识别现代 `settings.xml` | 升级 Kodi 19+；或检查 `settings.xml` 的 `section id` 是否等于 `weather.china` |
 | 5 | 中文显示为方框 □□□ | 皮肤字体不含 CJK 字形 | 换用含中文字形的字体（如 Noto Sans CJK），或换皮肤 |
 | 6 | 中文变问号 / 乱码「鍖椾含」 | 系统语言不是 UTF-8 环境、`strings.po` 被转成 GBK/BOM、或 Git 自动转码破坏了文件 | 确认 `strings.po` 为 UTF-8 无 BOM；检查 `.gitattributes`；把 Kodi 语言设为中文(简体)；重新 `gen_language.py` 生成 |
 | 7 | 一直显示「数据获取失败」 | 设备无法访问 `nmc.cn` / `weather.com.cn`；HTTP 被代理/防火墙拦；DNS 异常 | 用 4.3 的 curl 自检；调大「网络超时」；确认未知来源与网络权限；必要时换网络 |
@@ -150,7 +150,7 @@ python tools/selftest.py --online   # 追加真实接口端到端，60 项
 | 14 | 皮肤天气部件没有数据 | `skin_props` 关闭、`xbmc.service` 未启动、或皮肤读取的属性名不同 | 打开「写入皮肤天气属性」，重启 Kodi；确认皮肤用的是 `Current.*` / `Day0.*` 标准键；看日志里 `skin properties published` |
 | 15 | 后台服务频繁请求 / 耗电 | 刷新间隔太短 | 调大「后台刷新间隔」（默认 15 分钟），或关闭 `skin_props` |
 | 16 | 接口突然全变 404 / 字段变了 | 数据源站点改版 | 先用 curl 确认；运行 `build_city_db.py` 重建索引；在 `nmc.py` / `weathercn.py` 调整解析；插件有双源降级与 24h 过期缓存可临时兜底 |
-| 17 | 只想完全重置插件 | — | 删除用户配置目录 `userdata/addon_data/plugin.weather.china/`（内含缓存与在线城市索引），重启插件；不会删除内置数据 |
+| 17 | 只想完全重置插件 | — | 删除用户配置目录 `userdata/addon_data/weather.china/`（内含缓存与在线城市索引），重启插件；不会删除内置数据 |
 | 18 | 7 天预报里今天最高温显示 `—` | 中央气象台当日白天数据已过期（返回 `9999`） | 属正常；开启中国天气网补充后会自动用 `fc.f` 补齐当天高温 |
 | 19 | **「设置 → 服务 → 天气」的选择列表里没有「中国天气」** | 插件只注册了 `xbmc.python.pluginsource`（程序插件）；Kodi 只把带 `xbmc.python.weather` 扩展点的插件列为天气源 | 升级到含天气服务扩展点的版本；安装后在「插件 → 程序」里确认能打开，再到天气设置里选；选中后点「地点 1」配置中文城市 |
 | 20 | **天气设置里点「地点 1」没动静 / 不弹城市搜索** | Kodi 的 `RunScript(addonid,location1)` 解析到插件菜单入口，把 `location1` 当插件句柄 `int()` 转换而异常退出；也可能是升级后未重启、Kodi 缓存了旧的扩展点信息 | 覆盖安装最新版并**重启 Kodi**；先用插件菜单「切换城市」设好当前城市（天气服务会自动回退使用它，天气数据照常显示）；在 `kodi.log` 搜 `weather provider called` / `weather provider failed` 定位。新版的 `pluginsource` 与 `weather` 共用 `default.py`，按 `sys.argv[0]` 判别来源 |

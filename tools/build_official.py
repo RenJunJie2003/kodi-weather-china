@@ -5,7 +5,7 @@
 统一 UNIX 行尾、无 BOM、文件名全小写。审核往返修改后重新运行本脚本即可。
 
 用法： python tools/build_official.py
-输出： ../_official/plugin.weather.china/
+输出： ../_official/weather.china/
 """
 from __future__ import unicode_literals
 
@@ -14,7 +14,7 @@ import shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.dirname(HERE)
-DST = os.path.join(os.path.dirname(SRC), "_official", "plugin.weather.china")
+DST = os.path.join(os.path.dirname(SRC), "_official", "weather.china")
 
 TOP_FILES = [
     "addon.xml", "default.py", "service.py", "LICENSE.txt",

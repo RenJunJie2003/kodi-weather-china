@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.weather.china"
+<addon id="weather.china"
        name="中国天气 China Weather"
        version="1.0.2"
        provider-name="RenJunJie2003">

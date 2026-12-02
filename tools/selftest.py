@@ -72,7 +72,7 @@ PO_ZH = {}
 
 
 class FakeAddon(object):
-    def __init__(self, addon_id="plugin.weather.china"):
+    def __init__(self, addon_id="weather.china"):
         self.id = addon_id
 
     def getAddonInfo(self, key):
@@ -173,7 +173,7 @@ def main():
     PO_EN = load_po("en_gb")
     install_stubs()
     old_argv = sys.argv
-    sys.argv = ["plugin://plugin.weather.china/", "0", ""]
+    sys.argv = ["plugin://weather.china/", "0", ""]
     sys.path.insert(0, os.path.join(ROOT, "resources"))
 
     from lib import alerts, config, icons, nmc, weathercn, windowprops
@@ -182,7 +182,7 @@ def main():
 
     print("\n=== 1. 配置文件 ===")
     addon_xml = ET.parse(os.path.join(ROOT, "addon.xml")).getroot()
-    check("addon.xml id 正确", addon_xml.get("id") == "plugin.weather.china")
+    check("addon.xml id 正确", addon_xml.get("id") == "weather.china")
     check("addon.xml 含 pluginsource + service 扩展点",
           len([e for e in addon_xml.findall("extension")
                if e.get("point") in ("xbmc.python.pluginsource", "xbmc.service")]) == 2)

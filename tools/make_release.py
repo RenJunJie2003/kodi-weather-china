@@ -2,8 +2,8 @@
 """
 tools/make_release.py — 生成可直接用 Kodi「从 zip 文件安装」的分发包。
 
-产物：dist/plugin.weather.china-<version>.zip
-zip 内顶层目录必须是 addon id（plugin.weather.china/），
+产物：dist/weather.china-<version>.zip
+zip 内顶层目录必须是 addon id（weather.china/），
 且 addon.xml 位于该目录根部 —— 这是 Kodi 识别插件的硬性要求。
 
 用法： python tools/make_release.py

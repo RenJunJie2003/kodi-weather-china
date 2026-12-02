@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Kodi service entry point for plugin.weather.china.
+"""Kodi service entry point for weather.china.
 
 Keep this file minimal: the refresh loop lives in resources/lib/background.py.
 """

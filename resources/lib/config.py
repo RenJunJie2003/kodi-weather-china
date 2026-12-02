@@ -20,7 +20,7 @@ try:
 except ImportError:  # pragma: no cover - 极老版本或离线自测
     xbmcvfs = None
 
-ADDON_ID = "plugin.weather.china"
+ADDON_ID = "weather.china"
 ADDON = xbmcaddon.Addon(ADDON_ID)
 
 

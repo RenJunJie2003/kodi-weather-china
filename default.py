@@ -2,8 +2,8 @@
 """Single entry point for both plugin:// and weather-service invocations.
 
 Kodi calls this file in two ways:
-  * ``plugin://plugin.weather.china/?...``  -> interactive plugin menu
-  * ``RunScript(plugin.weather.china,location1)`` or the weather extension
+  * ``plugin://weather.china/?...``  -> interactive plugin menu
+  * ``RunScript(weather.china,location1)`` or the weather extension
     point (every 30 min) -> weather provider; sys.argv[1] is 'locationN' / 'N'
 
 Both xbmc.python.pluginsource and xbmc.python.weather point here, so whichever

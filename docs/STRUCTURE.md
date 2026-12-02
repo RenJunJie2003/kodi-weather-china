@@ -65,13 +65,13 @@ kodi-weather-china/                    ← 仓库根 = Kodi 插件根（addon.xm
 │   ├── pack_assets.py                 把二进制资源编码成 assets/binary_assets.json
 │   ├── restore_assets.py              从清单还原二进制资源（打包/自测时自动调用）
 │   ├── selftest.py                    注入 Kodi 桩模块的离线自测 + --online 端到端测试
-│   └── make_release.py                生成 dist/plugin.weather.china-<ver>.zip
+│   └── make_release.py                生成 dist/weather.china-<ver>.zip
 │
 └── dist/
-    └── plugin.weather.china-1.0.2.zip  ← 可直接用 Kodi「从 zip 安装」的成品
+    └── weather.china-1.0.2.zip  ← 可直接用 Kodi「从 zip 安装」的成品
 ```
 
-**打包约定**：zip 内顶层目录名必须等于 addon id（`plugin.weather.china/`），`addon.xml` 位于该目录根部。`make_release.py` 自动完成这一结构，并剔除 `__pycache__` / `*.pyc` / `*.tmp`。
+**打包约定**：zip 内顶层目录名必须等于 addon id（`weather.china/`），`addon.xml` 位于该目录根部。`make_release.py` 自动完成这一结构，并剔除 `__pycache__` / `*.pyc` / `*.tmp`。
 
 ---
 
@@ -119,7 +119,7 @@ default.py / service.py
 
 | 项 | 值 | 说明 |
 |---|---|---|
-| `id` | `plugin.weather.china` | 必须与 zip 顶层目录、settings.xml `section id` 一致 |
+| `id` | `weather.china` | 必须与 zip 顶层目录、settings.xml `section id` 一致 |
 | `version` | `1.0.2` | Kodi 依据它判断升级；发布包文件名带版本号 |
 | `requires` | `xbmc.python` `3.0.0` | **最低 Kodi 19 (Matrix)**；Kodi 18 为 Python 2，不兼容 |
 | `xbmc.python.pluginsource` | `library="default.py"` | 交互式插件入口；`<provides>executable</provides>` 让插件出现在「程序/插件」列表 |
@@ -133,7 +133,7 @@ default.py / service.py
 
 ## 4. `settings.xml` 关键配置
 
-Kodi 19+ 现代格式：`<settings version="1">` → `<section id="plugin.weather.china">` → 4 个 `<category>` → `<group>` → `<setting>`。所有 `label` / `help` / `option label` 都是 `strings.po` 里的 32xxx 编号。
+Kodi 19+ 现代格式：`<settings version="1">` → `<section id="weather.china">` → 4 个 `<category>` → `<group>` → `<setting>`。所有 `label` / `help` / `option label` 都是 `strings.po` 里的 32xxx 编号。
 
 | 分类 | 设置 id | 类型 | 默认值 | 作用 |
 |---|---|---|---|---|
